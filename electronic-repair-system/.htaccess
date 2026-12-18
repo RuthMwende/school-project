@@ -1,0 +1,16 @@
+# Root .htaccess: visitors who open the project folder are sent to /public.
+# All internal folders (app, config, database, storage, ...) and the .env file
+# are blocked so they can never be downloaded through the browser.
+Options -Indexes
+
+<FilesMatch "^\.(env|git)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|config|database|resources|routes|storage|tests|docs)(/|$) - [F,L]
+    # Opening the project folder (e.g. http://localhost/electronic-repair-system/) goes to /public/
+    RewriteCond %{REQUEST_URI} ^(.*?)/?$
+    RewriteRule ^$ %1/public/ [R=302,L]
+</IfModule>
